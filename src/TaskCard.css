@@ -1,0 +1,60 @@
+/* TaskCard.css */
+@import 'tailwindcss';
+
+.task-card {
+  display: flex;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* 左侧细条 */
+.task-card__status-bar {
+  width: 4px;            /* 调整粗细 */
+}
+
+/* 不同状态不同颜色 */
+.task-card__status-bar--running {
+  background: #52c41a;   /* 进行中 */
+}
+.task-card__status-bar--pause {
+  background: #1890ff;   /* 暂停中 */
+}
+.task-card__status-bar--not-started {
+  background: #faad14;   /* 未开始 */
+}
+
+.task-card__body {
+  flex: 1;
+}
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card__title {
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+.task-card__meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  justify-content: space-between;
+}
+
+.task-card_item {
+  @apply flex justify-center items-center;
+}
+
+.vertical-line-left {
+  @apply relative 
+         before:content-[''] before:absolute before:left-0 before:top-1/2
+         before:-translate-y-1/2 before:h-16 before:w-0.5 before:bg-[#F0F0F0]
+}
+
